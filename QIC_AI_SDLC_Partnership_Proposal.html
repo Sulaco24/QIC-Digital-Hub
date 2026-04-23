@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Driven SDLC Transformation — A Strategic Partnership Proposal for QIC Digital Hub</title>
+<style>
+  :root {
+    --bg: #0B0F1A;
+    --bg-soft: #111727;
+    --bg-card: #161D30;
+    --accent: #C8102E;
+    --accent-soft: #E63950;
+    --accent-dark: #8B0F24;
+    --gold: #D4AF6A;
+    --text: #E8ECF4;
+    --text-dim: #96A0B5;
+    --text-muted: #6B7689;
+    --border: #232B40;
+    --border-soft: #1C2438;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+  /* ─── Nav ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(11, 15, 26, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 16px 0;
+  }
+  .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+  .nav-brand { font-weight: 700; font-size: 14px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text); }
+  .nav-brand span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; font-size: 13px; }
+  .nav-links a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ─── Hero ─── */
+  .hero {
+    padding: 120px 0 100px;
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(200, 16, 46, 0.15), transparent 50%),
+      radial-gradient(ellipse at 20% 80%, rgba(212, 175, 106, 0.08), transparent 50%),
+      var(--bg);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .hero-tag {
+    display: inline-block;
+    padding: 8px 16px;
+    background: rgba(200, 16, 46, 0.12);
+    border: 1px solid rgba(200, 16, 46, 0.35);
+    color: var(--accent-soft);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    margin-bottom: 28px;
+    max-width: 950px;
+  }
+  .hero h1 .gradient {
+    background: linear-gradient(135deg, #E63950 0%, #D4AF6A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 21px;
+    color: var(--text-dim);
+    max-width: 780px;
+    margin-bottom: 44px;
+    line-height: 1.55;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    max-width: 780px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .hero-meta strong { color: var(--text); display: block; font-size: 14px; letter-spacing: 0.4px; margin-bottom: 4px; }
+
+  /* ─── Sections ─── */
+  section { padding: 100px 0; border-bottom: 1px solid var(--border-soft); }
+  .section-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    max-width: 860px;
+  }
+  .section-intro {
+    font-size: 18px;
+    color: var(--text-dim);
+    max-width: 780px;
+    margin-bottom: 56px;
+    line-height: 1.6;
+  }
+
+  /* ─── Context grid ─── */
+  .context-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .context-card {
+    padding: 32px 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .context-card:hover { border-color: rgba(200, 16, 46, 0.4); transform: translateY(-3px); }
+  .context-card .icon {
+    width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, rgba(200, 16, 46, 0.15), rgba(212, 175, 106, 0.08));
+    border-radius: 10px;
+    color: var(--accent-soft);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  .context-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+  .context-card p { font-size: 15px; color: var(--text-dim); line-height: 1.6; }
+
+  /* ─── Patterns section ─── */
+  .patterns-intro-box {
+    padding: 28px 32px;
+    background: linear-gradient(135deg, rgba(200, 16, 46, 0.06), rgba(212, 175, 106, 0.03));
+    border: 1px solid rgba(200, 16, 46, 0.2);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    margin-bottom: 48px;
+    font-size: 16px;
+    color: var(--text-dim);
+    max-width: 900px;
+    line-height: 1.65;
+  }
+  .patterns-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .pattern-item {
+    display: flex;
+    gap: 20px;
+    padding: 24px 26px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.25s;
+  }
+  .pattern-item:hover { border-color: rgba(200, 16, 46, 0.4); }
+  .pattern-num {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-soft);
+    letter-spacing: 1px;
+    min-width: 32px;
+    padding-top: 2px;
+  }
+  .pattern-item h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  .pattern-item p { font-size: 14px; color: var(--text-dim); line-height: 1.55; }
+
+  /* ─── Pillars ─── */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .pillar {
+    padding: 36px 32px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pillar::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--gold) 100%);
+  }
+  .pillar-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .pillar h3 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+  .pillar > p {
+    font-size: 15px;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .pillar ul {
+    list-style: none;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+  .pillar li {
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--text-dim);
+    display: flex;
+    gap: 12px;
+  }
+  .pillar li::before {
+    content: '→';
+    color: var(--accent-soft);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ─── Why EPAM ─── */
+  .why-epam {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .why-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .stat-card {
+    padding: 28px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .stat-num {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, var(--accent-soft) 0%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .stat-label { font-size: 14px; color: var(--text-dim); line-height: 1.45; }
+  .why-copy h3 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -0.4px;
+    line-height: 1.25;
+  }
+  .why-copy p {
+    font-size: 16px;
+    color: var(--text-dim);
+    margin-bottom: 18px;
+    line-height: 1.7;
+  }
+
+  /* ─── Engagement ─── */
+  .engagement-flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    position: relative;
+  }
+  .step {
+    padding: 28px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    position: relative;
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+  .step h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .step p { font-size: 13px; color: var(--text-dim); line-height: 1.55; }
+  .step-duration {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 10px;
+    background: rgba(212, 175, 106, 0.1);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-radius: 4px;
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    padding: 100px 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(200, 16, 46, 0.2), transparent 60%),
+      var(--bg-soft);
+    text-align: center;
+  }
+  .cta-section h2 {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    margin-bottom: 20px;
+    max-width: 820px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.2;
+  }
+  .cta-section p {
+    font-size: 18px;
+    color: var(--text-dim);
+    margin-bottom: 40px;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 16px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    letter-spacing: 0.2px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(200, 16, 46, 0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(200, 16, 46, 0.4); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--text); }
+
+  /* ─── Footer ─── */
+  footer {
+    padding: 48px 0 32px;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-brand { font-size: 14px; font-weight: 600; color: var(--text); letter-spacing: 1px; text-transform: uppercase; }
+  .footer-brand span { color: var(--accent); }
+  .footer-meta { font-size: 12px; color: var(--text-muted); }
+  .footer-confidential {
+    display: inline-block;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 900px) {
+    .hero h1 { font-size: 42px; }
+    .hero-sub { font-size: 17px; }
+    .section-title { font-size: 30px; }
+    .context-grid, .pillars, .patterns-grid, .why-epam, .engagement-flow, .why-stats { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-meta { flex-direction: column; gap: 16px; }
+    section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="container nav-inner">
+    <div class="nav-brand">EPAM<span>×</span>QIC</div>
+    <div class="nav-links">
+      <a href="#context">Context</a>
+      <a href="#patterns">Industry Patterns</a>
+      <a href="#proposal">Proposal</a>
+      <a href="#why-epam">Why EPAM</a>
+      <a href="#engagement">Engagement</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-tag">Strategic Partnership Proposal</div>
+    <h1>
+      AI-Driven SDLC Transformation for the next chapter of
+      <span class="gradient">QIC Digital Hub</span>
+    </h1>
+    <p class="hero-sub">
+      A proposal to support QIC Digital Hub's next wave of scale — engineering velocity,
+      quality, and AI-native delivery — built on EPAM's proven playbook across the region's
+      leading digital insurance and fintech ecosystems.
+    </p>
+    <div class="hero-meta">
+      <div>
+        <strong>Prepared for</strong>
+        QIC Digital Hub · Executive Leadership
+      </div>
+      <div>
+        <strong>Prepared by</strong>
+        EPAM Systems · Delivery Transformation Practice
+      </div>
+      <div>
+        <strong>Format</strong>
+        Strategic partnership discussion starter
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CONTEXT ─── -->
+<section id="context">
+  <div class="container">
+    <div class="section-label">The Moment</div>
+    <h2 class="section-title">
+      The GCC insurance landscape is being rewritten — and the winners are the ones who can build faster than the market can react.
+    </h2>
+    <p class="section-intro">
+      Three shifts are compounding at once. QIC Digital Hub is positioned at the intersection
+      of all three — and how the engineering function responds over the next 12–18 months
+      will define the decade ahead.
+    </p>
+    <div class="context-grid">
+      <div class="context-card">
+        <div class="icon">01</div>
+        <h3>A regional super-app race</h3>
+        <p>Multi-country rollouts, embedded insurance, partner ecosystems, and consumer-grade UX are no longer differentiators — they are the baseline. Speed of iteration is the new moat.</p>
+      </div>
+      <div class="context-card">
+        <div class="icon">02</div>
+        <h3>AI has changed engineering economics</h3>
+        <p>AI-assisted coding, requirements, and testing are re-pricing software delivery. Organizations that embed AI into the SDLC — not just the product — are pulling away from peers who treat it as a tool.</p>
+      </div>
+      <div class="context-card">
+        <div class="icon">03</div>
+        <h3>Regulatory and resilience expectations are rising</h3>
+        <p>QCB, SAMA, and CBUAE are all raising the bar on operational resilience, data governance, and audit readiness — which means delivery discipline can no longer be a back-office concern.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PATTERNS ─── -->
+<section id="patterns">
+  <div class="container">
+    <div class="section-label">What we see across the region</div>
+    <h2 class="section-title">
+      Common patterns we observe in fast-scaling digital insurance and fintech organizations.
+    </h2>
+    <div class="patterns-intro-box">
+      We have spent the past years working closely with organizations structurally similar to
+      QIC Digital Hub — digital arms of established financial groups, scaling multi-country
+      platforms under intense time-to-market pressure. The patterns below are not
+      observations about QIC specifically. They are the recurring delivery and governance
+      frictions we see almost universally — and where a small amount of structure creates
+      outsized acceleration.
+    </div>
+    <div class="patterns-grid">
+      <div class="pattern-item">
+        <div class="pattern-num">01</div>
+        <div>
+          <h4>Requirements quality becomes the hidden bottleneck</h4>
+          <p>As streams multiply, BA capacity rarely scales linearly. Ambiguous stories enter sprints, rework compounds, and velocity becomes unpredictable — even when engineering capacity is strong.</p>
+        </div>
+      </div>
+      <div class="pattern-item">
+        <div class="pattern-num">02</div>
+        <div>
+          <h4>Definition of Ready is inconsistent across squads</h4>
+          <p>Different squads operate with different entry criteria. Predictability suffers, spillovers become normalized, and leadership loses a shared lens on delivery health.</p>
+        </div>
+      </div>
+      <div class="pattern-item">
+        <div class="pattern-num">03</div>
+        <div>
+          <h4>QA enters too late in the cycle</h4>
+          <p>Testing arrives after code is written rather than alongside it. Automation coverage stays low in new streams, defects cluster near release, and stabilization windows stretch.</p>
+        </div>
+      </div>
+      <div class="pattern-item">
+        <div class="pattern-num">04</div>
+        <div>
+          <h4>Test automation is fragmented across teams</h4>
+          <p>Each squad builds its own framework. Reusability is low, maintenance cost is high, and organization-wide quality trend lines are hard to produce.</p>
+        </div>
+      </div>
+      <div class="pattern-item">
+        <div class="pattern-num">05</div>
+        <div>
+          <h4>AI tooling is adopted, but not embedded</h4>
+          <p>Engineers use Copilot, ChatGPT, or Claude individually — but without shared project context, prompt libraries, or guardrails, benefits stay local and impact is hard to measure.</p>
+        </div>
+      </div>
+      <div class="pattern-item">
+        <div class="pattern-num">06</div>
+        <div>
+          <h4>No shared context layer for AI</h4>
+          <p>AI assistants work in isolation from the product's architecture, domain model, and coding standards — so output quality varies team-to-team and productivity gains plateau early.</p>
+        </div>
+      </div>
+      <div class="pattern-item">
+        <div class="pattern-num">07</div>
+        <div>
+          <h4>Delivery governance lacks leading indicators</h4>
+          <p>Dashboards track what already happened. The signals that would let leadership intervene early — requirement health, flow efficiency, AI leverage — are absent or scattered.</p>
+        </div>
+      </div>
+      <div class="pattern-item">
+        <div class="pattern-num">08</div>
+        <div>
+          <h4>Scaling pressure outpaces process maturity</h4>
+          <p>Hiring keeps up, but onboarding, architecture governance, and cross-stream alignment fall behind. The organization feels busier without feeling faster.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROPOSAL / PILLARS ─── -->
+<section id="proposal">
+  <div class="container">
+    <div class="section-label">Our proposal</div>
+    <h2 class="section-title">
+      A four-pillar partnership — designed to be additive, not disruptive, to what's already working.
+    </h2>
+    <p class="section-intro">
+      Each pillar is independently valuable and can be entered modularly. Together, they form
+      a coherent operating model for an AI-native delivery organization — one that compounds
+      velocity without compromising governance.
+    </p>
+    <div class="pillars">
+
+      <div class="pillar">
+        <div class="pillar-tag">Pillar 01 · Inputs</div>
+        <h3>Requirements & BA excellence</h3>
+        <p>Fix the input layer that every downstream stage depends on. AI-assisted discovery, story structuring, and a unified Definition of Ready — applied consistently across squads.</p>
+        <ul>
+          <li>AI-assisted requirement structuring and story refinement</li>
+          <li>Organization-wide Definition of Ready and backlog hygiene</li>
+          <li>Discovery and domain-modeling playbooks for new initiatives</li>
+          <li>BA enablement program and role-level competency uplift</li>
+        </ul>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-tag">Pillar 02 · Quality</div>
+        <h3>Test automation & shift-left QA</h3>
+        <p>A reusable quality foundation that scales with the organization — not 15 one-off frameworks. Automation generated and maintained with AI, embedded early in the delivery flow.</p>
+        <ul>
+          <li>Unified test automation framework and reusable component library</li>
+          <li>AI-generated test cases from user stories and API contracts</li>
+          <li>Shift-left QA model integrated into squad rituals</li>
+          <li>Quality telemetry consolidated at the portfolio level</li>
+        </ul>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-tag">Pillar 03 · Engineering</div>
+        <h3>AI-assisted engineering workflows</h3>
+        <p>Move the organization from individual AI tool usage to a shared, context-aware, governed practice — where every engineer, every squad, benefits from the same leverage.</p>
+        <ul>
+          <li>GitHub Copilot and Claude Code configured with full project context</li>
+          <li>Shared prompt libraries, custom agents, and reusable workflows</li>
+          <li>AI governance: IP, security, and model-usage guardrails</li>
+          <li>Adoption enablement and role-specific training tracks</li>
+        </ul>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-tag">Pillar 04 · Governance</div>
+        <h3>Delivery governance & AI impact metrics</h3>
+        <p>Replace lagging dashboards with leading indicators. Give leadership a single pane of glass for flow, quality, AI leverage, and predictability across the full portfolio.</p>
+        <ul>
+          <li>Baseline assessment and AI-maturity index per stream</li>
+          <li>Leading indicator framework: flow, quality, AI leverage</li>
+          <li>Portfolio-level delivery dashboard with drill-through</li>
+          <li>Quarterly delivery review cadence with executive reporting</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY EPAM ─── -->
+<section id="why-epam">
+  <div class="container">
+    <div class="section-label">Why EPAM</div>
+    <h2 class="section-title">
+      A partner, not a vendor — with direct experience in the exact transition QIC Digital Hub is entering.
+    </h2>
+    <div class="why-epam">
+      <div class="why-copy">
+        <h3>Proven in the region. Built for AI-native delivery.</h3>
+        <p>
+          EPAM has spent the last three decades engineering large-scale transformations for
+          financial services and insurance leaders — including the digital arms of Gulf
+          groups structurally comparable to QIC.
+        </p>
+        <p>
+          The playbook we bring is not theoretical. It has been deployed inside organizations
+          navigating the same multi-country rollouts, the same scaling pressure, and the same
+          AI-adoption questions QIC Digital Hub is facing today.
+        </p>
+        <p>
+          Equally important: we bring this as a partnership. Our teams embed with your
+          leadership, calibrate to your context, and transfer capability — not dependency.
+        </p>
+      </div>
+      <div class="why-stats">
+        <div class="stat-card">
+          <div class="stat-num">60,000+</div>
+          <div class="stat-label">Engineers globally across delivery and AI practices</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">30+</div>
+          <div class="stat-label">Years engineering financial services &amp; insurance</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">GCC</div>
+          <div class="stat-label">Active delivery hubs across Qatar, UAE, KSA</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">AI-native</div>
+          <div class="stat-label">Internal AI accelerators, agents, and delivery frameworks</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ENGAGEMENT ─── -->
+<section id="engagement">
+  <div class="container">
+    <div class="section-label">Proposed engagement</div>
+    <h2 class="section-title">
+      A low-commitment, high-clarity way to start — structured to earn the next step.
+    </h2>
+    <p class="section-intro">
+      We propose a short, focused discovery engagement — designed to validate fit, calibrate
+      the proposal to QIC Digital Hub's actual reality, and give executive leadership a
+      concrete plan worth committing to.
+    </p>
+    <div class="engagement-flow">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Executive working session</h4>
+        <p>90-minute alignment with leadership — priorities, constraints, and success criteria.</p>
+        <div class="step-duration">Week 1</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Rapid delivery diagnostic</h4>
+        <p>Targeted interviews across key streams, artifact review, and AI-maturity mapping.</p>
+        <div class="step-duration">Weeks 2–3</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Tailored transformation plan</h4>
+        <p>Prioritized roadmap, quick wins, business case, and proposed operating model.</p>
+        <div class="step-duration">Week 4</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Executive readout &amp; decision</h4>
+        <p>Leadership review, pilot scope definition, and go/no-go on the first workstream.</p>
+        <div class="step-duration">Week 5</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<div class="cta-section">
+  <div class="container">
+    <h2>Let's explore what a partnership could look like.</h2>
+    <p>
+      A 45-minute executive conversation is the right next step. No commitment, no
+      pre-work — just a direct discussion about QIC Digital Hub's priorities and
+      where our experience would be most useful.
+    </p>
+    <div class="cta-buttons">
+      <a class="btn btn-primary" href="mailto:vma8819@gmail.com?subject=QIC%20Digital%20Hub%20%C3%97%20EPAM%20%E2%80%94%20Partnership%20Discussion">Request an introductory session</a>
+      <a class="btn btn-secondary" href="#proposal">Review the proposal</a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-brand">EPAM<span>×</span>QIC Digital Hub</div>
+    <div class="footer-meta">Strategic Partnership Proposal · 2026</div>
+    <div class="footer-confidential">Confidential · Draft for discussion</div>
+  </div>
+</footer>
+
+</body>
+</html>
